@@ -1,0 +1,125 @@
+"""짤방공방 capture-style renderer: original captures + captions + BGM, no voice.
+
+Usage: python3 render_capture.py spec.json out.mp4
+spec = {
+  "title": ["흰 줄", "노란 큰 줄"],
+  "music": "bgm.mp3",            # path relative to spec dir, or absolute
+  "source": "출처 한 줄",
+  "scenes": [
+    {"img": "0.img", "dur": 9, "blur": [[x1,y1,x2,y2], ...],      # boxes in original image px
+     "crop": [x1,y1,x2,y2] (optional),
+     "caps": ["자막1", "자막 {강조}", ...]},                          # split evenly over dur
+    {"end": "마지막 질문 {강조}", "sub": "작은 줄", "dur": 3}
+  ]
+}
+"""
+import json, os, subprocess, sys
+from PIL import Image, ImageDraw, ImageFilter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from render import F, rich, wrap, tw, W, H, FPS, JBLACK, JYEL, WHITE, jjal_logo, ease  # noqa: E402
+
+AREA_TOP, AREA_BOT = 430, 1480
+CARD_W = W - 80
+
+
+def load_img(sc, base):
+    p = sc["img"] if os.path.isabs(sc["img"]) else os.path.join(base, sc["img"])
+    im = Image.open(p).convert("RGB")
+    for b in sc.get("blur", []):
+        x1, y1, x2, y2 = [int(v) for v in b]
+        reg = im.crop((x1, y1, x2, y2)).filter(ImageFilter.GaussianBlur(18))
+        im.paste(reg, (x1, y1))
+    if sc.get("crop"):
+        im = im.crop(tuple(sc["crop"]))
+    s = (CARD_W - 20) / im.width
+    return im.resize((CARD_W - 20, int(im.height * s)), Image.LANCZOS)
+
+
+def chrome(spec):
+    base = Image.new("RGB", (W, H), JBLACK)
+    d = ImageDraw.Draw(base)
+    jjal_logo(d)
+    t1, t2 = spec["title"]
+    rich(d, (W / 2, 190), t1, F(56, "Bold"), WHITE, JYEL, "m")
+    f2 = F(92 if tw(d, t2, F(92, "Black")) < W - 80 else 76, "Black")
+    rich(d, (W / 2, 270), "{" + t2 + "}", f2, WHITE, JYEL, "m", stroke=3, sfill=(0, 0, 0))
+    if spec.get("source"):
+        d.text((W / 2, AREA_BOT + 22), spec["source"], font=F(28, "Regular"), fill=(150, 150, 155), anchor="ma")
+    return base
+
+
+def caption(frame, text):
+    d = ImageDraw.Draw(frame)
+    cf = F(58, "Black")
+    lines = wrap(d, text, cf, W - 160)
+    y = 1700 - 78 * len(lines)
+    d.rounded_rectangle([50, y - 26, W - 50, 1712], 26, fill=(0, 0, 0), outline=JYEL, width=4)
+    for ln in lines:
+        rich(d, (W / 2, y), ln, cf, WHITE, JYEL, "m", stroke=2, sfill=(0, 0, 0))
+        y += 78
+
+
+def render(spec, out, base_dir):
+    bg = chrome(spec)
+    scenes, t = [], 0.0
+    for sc in spec["scenes"]:
+        img = None if "end" in sc else load_img(sc, base_dir)
+        scenes.append((t, t + sc["dur"], sc, img))
+        t += sc["dur"]
+    total = t
+    music = spec.get("music")
+    if music and not os.path.isabs(music):
+        music = os.path.join(base_dir, music)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+           "-r", str(FPS), "-i", "-"]
+    if music:
+        cmd += ["-i", music, "-filter_complex",
+                f"[1:a]atrim=0:{total},asetpts=N/SR/TB,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.5)}:d=1.5,"
+                f"loudnorm=I=-16:TP=-1.5:LRA=11[a]", "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "160k", "-ar", "44100"]
+    cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-t", f"{total}",
+            "-movflags", "+faststart", out]
+    ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for fi in range(int(total * FPS)):
+        tt = fi / FPS
+        a, b, sc, img = next(s for s in scenes if s[0] <= tt < s[1] or s is scenes[-1])
+        frame = bg.copy()
+        d = ImageDraw.Draw(frame)
+        local = tt - a
+        dur = b - a
+        if img is None:
+            yy = 700
+            for para in sc["end"].split("\n"):
+                for ln in wrap(d, para, F(96, "Black"), W - 140):
+                    rich(d, (W / 2, yy), ln, F(96, "Black"), WHITE, JYEL, "m")
+                    yy += 128
+            if sc.get("sub"):
+                rich(d, (W / 2, yy + 40), sc["sub"], F(48, "Bold"), (210, 210, 215), JYEL, "m")
+        else:
+            area_h = AREA_BOT - AREA_TOP
+            card_h = min(area_h, img.height + 20)
+            top = AREA_TOP + (area_h - card_h) // 2
+            d.rounded_rectangle([40, top, W - 40, top + card_h], 24, fill=(255, 255, 255), outline=JYEL, width=5)
+            view_h = card_h - 20
+            hold = min(0.8, dur * 0.15)
+            p = ease((local - hold) / max(0.1, dur - 2 * hold)) if img.height > view_h else 0
+            off = int((img.height - view_h) * p) if img.height > view_h else 0
+            frame.paste(img.crop((0, off, img.width, off + view_h)), (50, top + 10))
+            caps = sc.get("caps", [])
+            if caps:
+                ci = min(len(caps) - 1, int(local / (dur / len(caps))))
+                caption(frame, caps[ci])
+        k = ease(local / 0.25)
+        if k < 1:
+            frame = Image.blend(bg, frame, k)
+        ImageDraw.Draw(frame).rectangle([0, 0, int(W * tt / total), 8], fill=JYEL)
+        ff.stdin.write(frame.tobytes())
+    ff.stdin.close()
+    ff.wait()
+    return total
+
+
+if __name__ == "__main__":
+    sp = sys.argv[1]
+    spec = json.load(open(sp))
+    print(sys.argv[2], round(render(spec, sys.argv[2], os.path.dirname(os.path.abspath(sp))), 1), "s")
