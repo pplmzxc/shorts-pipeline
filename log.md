@@ -11,3 +11,4 @@
 | 2026-12-02 19:45 | 경제가읽힌다 | 오늘의 경제 뉴스 1분 (12/2) v3 ElevenLabs — 비공개, 검수 대기 | econ-20261202-daily-v3.mp4 | https://www.youtube.com/watch?v=ADGl-wgBYqg |
 | 2026-12-02 19:45 | 경제가읽힌다 | [속보] 워런 버핏 별세 v3 ElevenLabs — 비공개, 검수 대기 | econ-20261202-buffett-v3.mp4 | https://www.youtube.com/watch?v=rQSQf-yqOnY |
 | 2026-12-02 19:45 | 짤방공방 | 남편이 사 온 붕어빵 2개 v3 캡처+BGM — 비공개, 검수 대기 | jjal-20261202-bungeoppang-v3.mp4 | https://www.youtube.com/watch?v=rscFWbsXEFw |
+| 2026-12-02 19:49 | 짤방공방 | 떡계 대표인데 호불호 폭발 팥시루떡 (인스티즈 이슈 12/2) — 텍스트 카드형(예약 작업 지시 형식), 비공개, 검수 대기 | jjal-20261202-sirutteok.mp4 | https://www.youtube.com/watch?v=EuFZu_Oce8k |
