@@ -15,3 +15,4 @@
 | 2026-12-02 21:56 | 짤방공방 | 용 쿠키 굽기 전후 → 뚠뚠용 (디시 판타지갤·실베 12/2) — 캡처+BGM, 공개 | jjal-20261202-dragoncookie.mp4 | https://www.youtube.com/watch?v=Wf68xPYeaO0 |
 | 2026-12-02 21:59 | 짤방공방 | 애벌레 호식이 → 산호랑나비 우화 (디시 식물갤·실베 12/2 재조명) — 캡처+BGM, 공개 | jjal-20261202-hosik.mp4 | https://www.youtube.com/watch?v=4c8A39mhPWg |
 | 2026-12-02 23:37 | 짤방공방 | 리뷰 이벤트 삶은계란 → 날계란인데 별점 5개 (인스티즈 이슈 12/2) — 캡처+BGM, 공개 | jjal-20261202-boiledegg.mp4 | https://www.youtube.com/watch?v=vfU9uORTk3Y |
+| 2026-12-03 01:36 | 짤방공방 | 채용담당자에게 걸려온 AI 비서 전화 (인스티즈 이슈 12/3) — 캡처+BGM, 공개 | jjal-20261203-aicall.mp4 | https://www.youtube.com/watch?v=oomT33eAJAU |
