@@ -5,6 +5,9 @@
 | 2026-12-02 17:33 | 경제가읽힌다 | 오늘의 경제 뉴스 1분 (12/2: 코스피 5일 연속·정년 65세·국고채) — 구버전(음성 문제), 삭제 예정 | econ-20261202-daily.mp4 | https://www.youtube.com/watch?v=_C9wxQOnvDs |
 | 2026-12-02 17:33 | 경제가읽힌다 | [속보] 워런 버핏 별세 — 구버전(음성 문제), 삭제 예정 | econ-20261202-buffett.mp4 | https://www.youtube.com/watch?v=J51Y6rzUxc8 |
 | 2026-12-02 17:33 | 짤방공방 | 남편이 사 온 붕어빵 2개 (인스티즈 이슈 12/2) — 구버전(음성 문제), 삭제 예정 | jjal-20261202-bungeoppang.mp4 | https://www.youtube.com/watch?v=FaRhKINJGfY |
-| 2026-12-02 17:58 | 경제가읽힌다 | 오늘의 경제 뉴스 1분 (12/2) v2 — 비공개, 검수 대기 | econ-20261202-daily-v2.mp4 | https://www.youtube.com/watch?v=kLDvQKR1UsA |
-| 2026-12-02 17:58 | 경제가읽힌다 | [속보] 워런 버핏 별세 v2 — 비공개, 검수 대기 | econ-20261202-buffett-v2.mp4 | https://www.youtube.com/watch?v=Zy3jaezCbZI |
-| 2026-12-02 17:58 | 짤방공방 | 남편이 사 온 붕어빵 2개 v2 — 비공개, 검수 대기 | jjal-20261202-bungeoppang-v2.mp4 | https://www.youtube.com/watch?v=ayLW5ZHyVa8 |
+| 2026-12-02 17:58 | 경제가읽힌다 | 오늘의 경제 뉴스 1분 (12/2) v2 — 구버전, 삭제 예정 | econ-20261202-daily-v2.mp4 | https://www.youtube.com/watch?v=kLDvQKR1UsA |
+| 2026-12-02 17:58 | 경제가읽힌다 | [속보] 워런 버핏 별세 v2 — 구버전, 삭제 예정 | econ-20261202-buffett-v2.mp4 | https://www.youtube.com/watch?v=Zy3jaezCbZI |
+| 2026-12-02 17:58 | 짤방공방 | 남편이 사 온 붕어빵 2개 v2 — 구버전, 삭제 예정 | jjal-20261202-bungeoppang-v2.mp4 | https://www.youtube.com/watch?v=ayLW5ZHyVa8 |
+| 2026-12-02 19:45 | 경제가읽힌다 | 오늘의 경제 뉴스 1분 (12/2) v3 ElevenLabs — 비공개, 검수 대기 | econ-20261202-daily-v3.mp4 | https://www.youtube.com/watch?v=ADGl-wgBYqg |
+| 2026-12-02 19:45 | 경제가읽힌다 | [속보] 워런 버핏 별세 v3 ElevenLabs — 비공개, 검수 대기 | econ-20261202-buffett-v3.mp4 | https://www.youtube.com/watch?v=rQSQf-yqOnY |
+| 2026-12-02 19:45 | 짤방공방 | 남편이 사 온 붕어빵 2개 v3 캡처+BGM — 비공개, 검수 대기 | jjal-20261202-bungeoppang-v3.mp4 | https://www.youtube.com/watch?v=rscFWbsXEFw |

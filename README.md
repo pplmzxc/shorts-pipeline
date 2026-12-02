@@ -5,7 +5,7 @@
 
 ## 1. 준비 (새 세션마다)
 
-ElevenLabs API 키는 예약 작업 지시문에 있습니다. **저장소에 절대 커밋하지 않고** `/home/claude/.elevenlabs_key` 파일에만 저장합니다 (`umask 077`). 키 파일이 있으면 `tools/tts.py`가 자동으로 ElevenLabs(목소리 ChiWoo C, 모델 eleven_multilingual_v2)를 쓰고, 없으면 Supertonic으로 대체합니다.
+ElevenLabs API 키는 환경 변수 `ELEVENLABS_API_KEY`에 있습니다. **값을 출력하거나 저장소·로그에 절대 남기지 않습니다.** 환경 변수(또는 `/home/claude/.elevenlabs_key`)가 있으면 `tools/tts.py`가 자동으로 ElevenLabs(목소리 ChiWoo C, 모델 eleven_multilingual_v2)를 쓰고, 없으면 Supertonic으로 대체합니다.
 
 ```bash
 git clone --depth 1 https://github.com/pplmzxc/shorts-pipeline /home/claude/shorts-pipeline
