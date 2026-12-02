@@ -18,3 +18,4 @@
 | 2026-12-03 01:36 | 짤방공방 | 채용담당자에게 걸려온 AI 비서 전화 (인스티즈 이슈 12/3) — 캡처+BGM, 공개 | jjal-20261203-aicall.mp4 | https://www.youtube.com/watch?v=oomT33eAJAU |
 | 2026-12-03 03:36 | 짤방공방 | 30대 중반부터 시작되는 진짜 싸움 (인스티즈 이슈 12/2) — 캡처+BGM, 공개 | jjal-20261203-aging35.mp4 | https://www.youtube.com/watch?v=7ceop5cZJ60 |
 | 2026-12-03 05:46 | 짤방공방 | 카메라 175만 원에 팔았는데 200만 원 입금 → 과입금 환불 요구·"안보냅니다" (디시 당근마켓갤·실베 12/3) — 캡처+BGM, 공개 | jjal-20261203-overpay.mp4 | https://www.youtube.com/watch?v=8mzVihMynkc |
+| 2026-12-03 07:37 | 짤방공방 | 샤크 청소기 4일 만에 고장인 줄 → 고양이 털공 (인스티즈 이슈 12/3) — 캡처+BGM, **업로드 실패: YouTube 업로드 한도 초과(HTTP 400)**, 영상은 저장됨·한도 풀리면 재업로드 | jjal-20261203-sharkvacuum.mp4 | (미업로드) |
