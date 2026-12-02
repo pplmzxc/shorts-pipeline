@@ -73,27 +73,117 @@ def rich_block(d, cx, y, text, font, fill, accent, maxw, lh, anchor="m", stroke=
 
 
 # ---------------------------------------------------------------- audio
+_wm = None
+
+
+def _whisper():
+    global _wm
+    if _wm is None:
+        from faster_whisper import WhisperModel
+        _wm = WhisperModel(os.environ.get("WHISPER", "medium"), device="cpu", compute_type="int8")
+    return _wm
+
+
+def hear(w, sr):
+    """Transcribe a line with Whisper (16 kHz)."""
+    import librosa
+    x = librosa.resample(w.astype(np.float32), orig_sr=sr, target_sr=16000)
+    segs, _ = _whisper().transcribe(x, language="ko", beam_size=5)
+    return "".join(s.text for s in segs).strip()
+
+
+_D = "영일이삼사오육칠팔구"
+
+
+def _int_ko(n):
+    if n == 0:
+        return "영"
+    out, units, big = "", ["", "십", "백", "천"], ["", "만", "억", "조"]
+    g = 0
+    while n:
+        n, chunk = divmod(n, 10000)
+        if chunk:
+            c, i = "", 0
+            while chunk:
+                chunk, d = divmod(chunk, 10)
+                if d:
+                    c = ("" if d == 1 and i else _D[d]) + units[i] + c
+                i += 1
+            out = c + big[g] + out
+        g += 1
+    return out
+
+
+def num_ko(t):
+    """Arabic numerals in an ASR transcript -> Sino-Korean readings."""
+    t = t.replace(",", "")
+    def rep(m):
+        a, b = m.group(1), m.group(2)
+        r = _int_ko(int(a))
+        if b:
+            r += "점" + "".join(_D[int(c)] for c in b)
+        return r
+    t = re.sub(r"(\d+)(?:\.(\d+))?", rep, t)
+    return t.replace("%", "퍼센트")
+
+
+def score(said, heard):
+    import difflib
+    heard = num_ko(heard)
+    said = num_ko(said)
+    def norm(t):
+        return re.sub(r"[^가-힣a-zA-Z0-9]", "", t)
+    return difflib.SequenceMatcher(None, norm(said), norm(heard)).ratio()
+
+
+def clean(w, sr):
+    """Trim leading/trailing silence and add a short fade-out."""
+    a = np.abs(w)
+    idx = np.where(a > 0.008)[0]
+    if len(idx):
+        w = w[max(0, idx[0] - int(0.02 * sr)): min(len(w), idx[-1] + int(0.08 * sr))]
+    n = int(0.04 * sr)
+    if len(w) > n:
+        w = w.copy()
+        w[-n:] *= np.linspace(1, 0, n)
+    return w
+
+
 def build_audio(spec, workdir):
     from tts import synth
     voice = spec.get("voice", "F1")
-    speed = spec.get("speed", 1.15)
+    speed = spec.get("speed", 1.1)
+    steps = spec.get("steps", 16)
+    tries = spec.get("tries", 3)
+    gap = spec.get("gap", 0.32)
     segs, sr = [], 44100
-    timeline = []  # (scene_idx, line_idx, start, end)
+    timeline = []
+    report = []
     t = 0.0
-    gap = spec.get("gap", 0.12)
     for si, sc in enumerate(spec["scenes"]):
         for li, ln in enumerate(sc["lines"]):
-            w, sr = synth(ln["say"], voice, speed)
+            best = None
+            for k in range(tries):
+                w, sr = synth(ln["say"], voice, speed, steps)
+                w = clean(w, sr)
+                heard = hear(w, sr) if spec.get("check", True) else ""
+                sc_ = score(ln["say"], heard) if heard else 1.0
+                if best is None or sc_ > best[0]:
+                    best = (sc_, w, heard)
+                if sc_ >= 0.93:
+                    break
+            sc_, w, heard = best
+            report.append((round(sc_, 2), ln["say"], heard))
             segs.append(w)
             dur = len(w) / sr
             timeline.append((si, li, t, t + dur + gap))
             segs.append(np.zeros(int(gap * sr), dtype=np.float32))
             t += dur + gap
-        pad = sc.get("pad", 0.25)
+        pad = sc.get("pad", 0.2)
         if pad:
             segs.append(np.zeros(int(pad * sr), dtype=np.float32))
-            s, l, a, b = timeline[-1]
-            timeline[-1] = (s, l, a, b + pad)
+            s_, l_, a_, b_ = timeline[-1]
+            timeline[-1] = (s_, l_, a_, b_ + pad)
             t += pad
     segs.append(np.zeros(int(0.8 * sr), dtype=np.float32))
     audio = np.concatenate(segs)
@@ -101,6 +191,12 @@ def build_audio(spec, workdir):
     audio = audio / peak * 0.89
     path = os.path.join(workdir, "voice.wav")
     sf.write(path, audio, sr)
+    with open(os.path.join(workdir, "asr_check.txt"), "w") as f:
+        for r in report:
+            f.write(f"{r[0]}\t{r[1]}\t{r[2]}\n")
+    for r in report:
+        flag = "  " if r[0] >= 0.85 else "!!"
+        print(f"{flag} {r[0]:.2f} | {r[1]} | {r[2]}")
     return path, timeline, t
 
 

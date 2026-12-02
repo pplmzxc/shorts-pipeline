@@ -54,4 +54,7 @@ bash /home/claude/shorts-pipeline/setup.sh
 - econ: `intro`(items 3개), `card`(num, title, src, label, value, delta, dir up/down/none, sub, bullets, wallet), `outro`
 - jjal: `post`(post.board/meta/body, `!`로 시작하면 노란 강조 박스), `big`(text, sub), `dict`(entries)
 - 각 장면의 `lines`: `{"say": 낭독, "cap": 자막}`. 텍스트 안 `{단어}`는 강조색.
-- 렌더 후 길이 확인 (`ffprobe`), 60초 넘으면 `speed`를 올리거나 줄을 줄입니다. 프레임 몇 장 뽑아서 글자 넘침이 없는지 확인합니다.
+- 음성: `speed` 1.1~1.15, `gap` 0.3 (문장 사이 쉼), `steps` 16. **속도를 1.2 넘게 올리지 않습니다** (발음 뭉개짐·문장 겹침 문제가 있었음). 60초가 넘으면 속도 대신 문장을 줄입니다.
+- 낭독 문장(`say`)은 아나운서가 읽듯 자연스럽게 씁니다. "20만전자·130만닉스", "닷새", 기호·약어는 낭독에 넣지 말고 자막(`cap`)에만 씁니다. 숫자는 꼭 필요한 것만, 반올림해서 읽습니다 (예: "구천억 원 넘게").
+- 렌더할 때 Whisper가 각 문장을 다시 받아 적어 대본과 비교합니다 (최대 3번 재생성, 결과는 `*_work/asr_check.txt`). `!!` 줄은 직접 확인해서, 숫자 표기 차이가 아니라 실제 발음이 틀렸으면 단어를 바꿔 다시 렌더합니다 (예: "국고채"→"국채").
+- 렌더 후 길이 확인 (`ffprobe`), 프레임 몇 장 뽑아서 글자 넘침이 없는지 확인합니다.
