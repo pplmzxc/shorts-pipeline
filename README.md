@@ -1,1 +1,57 @@
 # shorts-pipeline
+
+유튜브 쇼츠 채널 **경제가읽힌다**(@경제가읽힌다)와 **짤방공방**(@짤방공방)을 자동으로 제작·업로드하는 파이프라인입니다.
+예약 작업으로 실행되는 세션은 이 문서를 운영 매뉴얼로 따릅니다.
+
+## 1. 준비 (새 세션마다)
+
+```bash
+git clone --depth 1 https://github.com/pplmzxc/shorts-pipeline /home/claude/shorts-pipeline
+bash /home/claude/shorts-pipeline/setup.sh
+```
+
+- 영상 렌더링: `python3 tools/render.py episodes/<폴더>/spec.json videos/<파일>.mp4`
+- 연합뉴스 기사 본문: `python3 tools/yna.py <기사ID>` (예: AKR20261202147300008)
+- 연합뉴스 RSS: `https://www.yna.co.kr/rss/economy.xml`, `market.xml`, `international.xml`
+- 지수 시세: `https://m.stock.naver.com/api/index/KOSPI/basic` (KOSDAQ 동일)
+- WebSearch는 작년 기사가 섞여 나오므로 날짜를 꼭 확인하고, 수치는 원문(연합뉴스·한국거래소 등)에서 가져옵니다.
+
+## 2. 업로드 (Windsor.ai MCP)
+
+- 커넥터 `youtube`, 액션 `upload_video`
+  - 경제가읽힌다 account `144733`
+  - 짤방공방 account `144731`
+- 영상을 `videos/`에 넣고 커밋·푸시한 뒤 아래 주소로 업로드합니다:
+  `https://raw.githubusercontent.com/pplmzxc/shorts-pipeline/main/videos/<파일명>.mp4`
+  (푸시 직후엔 반영이 늦을 수 있으니 `curl -sI`로 200 확인 후 업로드)
+- `made_for_kids: false`, `privacy_status: public`, `category_id`: 경제가읽힌다 `25`(뉴스), 짤방공방 `24`(엔터테인먼트)
+- 업로드 후 `log.md`에 한 줄 추가하고 커밋·푸시 (중복 방지용). 업로드 전에 반드시 `log.md`를 확인해 같은 주제를 다시 올리지 않습니다.
+
+## 3. 채널별 운영 규칙
+
+### 경제가읽힌다 (navy 레이아웃, `"channel": "econ"`)
+- **매일 18:00 KST 경제 뉴스 1분**: 그날 경제 뉴스 3가지, 각 항목에 수치 카드 + 근거 3줄 + "내 지갑엔?" 한 줄. 55~59초.
+  - 제목 예: `오늘의 경제 뉴스 1분 | 코스피 5거래일 연속 상승 · 정년 65세 로드맵 · 국고채 금리 상승`
+- **속보 (1시간마다 확인)**: 시장을 크게 움직이는 사건만 (지수 ±3% 이상, 사이드카/서킷브레이커, 기준금리 결정, 환율 급변, 거물 인사 사망·사임, 대형 정책 발표 등). 애매하면 올리지 않습니다. 40~55초.
+  - 제목 예: `[속보] 코스피 매수 사이드카 발동…선물 5% 급등 #shorts`
+  - 상단 날짜 칸은 `속보 · 12/2 08:14` 형식
+- 설명란: 날짜 + 요약, 항목별 수치와 출처(매체·기관, 시각), `※ 발표된 수치를 정리한 정보 제공용 영상이며, 투자 권유가 아닙니다.`, `🔊 내레이션: AI 합성 음성 (Supertonic 3 by Supertone Inc., OpenRAIL-M 라이선스)`, 해시태그 `#경제뉴스 #오늘의경제 #경제가읽힌다 #shorts` 등.
+- 낭독용 `say`는 숫자를 한글로 풀어 씁니다 (예: "오천삼백사십팔 점 팔육"). 화면용 `cap`에는 숫자를 그대로 씁니다.
+
+### 짤방공방 (black/yellow 레이아웃, `"channel": "jjal"`)
+- **2시간마다** 국내외 커뮤니티(인스티즈 이슈 `https://www.instiz.net/pt?srt=3`, 디시 실베 `https://gall.dcinside.com/board/lists/?id=dcbest`, 더쿠, 레딧, 인기 쇼츠·릴스 화제)를 훑어 밈·유행거리가 있을 때만 1편 제작. 없으면 올리지 않습니다.
+- 30~45초, 제목 2줄(흰 줄 + 노란 큰 줄), 원글·댓글은 **직접 다시 타이핑한 카드**(`post`), 마지막에 시청자 질문(`big`).
+- 지켜야 할 것:
+  - 다른 채널·방송의 영상이나 원본 캡처 이미지를 그대로 잘라 쓰지 않습니다 (텍스트 재구성만).
+  - 글쓴이·댓글 작성자 이름, 아이디, 프로필은 넣지 않습니다.
+  - 일반인을 조롱하거나 특정인을 공격하는 내용, 선정적·혐오·사건사고 피해자 관련 주제는 다루지 않습니다.
+  - 설명란에 출처(커뮤니티·게시 날짜)와 "작성자 정보 비공개, 텍스트 재구성", AI 음성 표기.
+  - 제목 예: `남편이 붕어빵 사 왔는데 운 아내 ㅋㅋ 이유가 붕어빵 2개 #shorts #붕어빵 #밈`
+
+## 4. spec.json 형식
+
+`episodes/` 폴더의 예시를 참고하세요. 장면 타입:
+- econ: `intro`(items 3개), `card`(num, title, src, label, value, delta, dir up/down/none, sub, bullets, wallet), `outro`
+- jjal: `post`(post.board/meta/body, `!`로 시작하면 노란 강조 박스), `big`(text, sub), `dict`(entries)
+- 각 장면의 `lines`: `{"say": 낭독, "cap": 자막}`. 텍스트 안 `{단어}`는 강조색.
+- 렌더 후 길이 확인 (`ffprobe`), 60초 넘으면 `speed`를 올리거나 줄을 줄입니다. 프레임 몇 장 뽑아서 글자 넘침이 없는지 확인합니다.
