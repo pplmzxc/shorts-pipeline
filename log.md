@@ -28,3 +28,4 @@
 | 2026-12-03 19:36 | 짤방공방 | 애슐리 딸기축제 디저트 위 딸기만 실종 → 꼭지 없는 딸기만 골라감·"니 꼭지도 뜯어줄게" (인스티즈 이슈 12/3, 원글 블로그) — 캡처+BGM, 38초, 공개 | jjal-20261203-strawberry.mp4 | https://www.youtube.com/watch?v=uZXg5BnClDQ |
 | 2026-12-03 21:40 | 경제가읽힌다 | [속보] 비트코인 10%대 급락…빅테크 8곳 "기존 암호 안전하지 않다" 성명 (업비트 21:34 7,142만 원 -10.2%, 코인마켓캡 -11.9%) — ElevenLabs, 37초, 공개 | econ-20261203-btccrash.mp4 | https://www.youtube.com/watch?v=TgLt1BceV1Y |
 | 2026-12-03 21:39 | 짤방공방 | 쪼잔한 회사 대결 → 본문 "비닐봉지 돌려달라고 전화"에 댓글 전원 항복·"샷따내려" (인스티즈 이슈 12/3, 원글 12/1) — 캡처+BGM, 38.5초, 공개 | jjal-20261203-vinylbag.mp4 | https://www.youtube.com/watch?v=zNA9TrhLHK0 |
+| 2026-12-03 23:35 | 짤방공방 | 은행 달력 전쟁 → 배부 끝나자 지점 벽 달력 떼감·"30년 거래"인데 지점은 10년 (인스티즈 이슈 12/3, 원글 작년 12월) — 캡처+BGM, 37초, 공개 | jjal-20261203-bankcalendar.mp4 | https://www.youtube.com/watch?v=EijQzIcIQLw |
