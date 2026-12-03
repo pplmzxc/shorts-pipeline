@@ -26,3 +26,4 @@
 | 2026-12-03 17:37 | 짤방공방 | 목격담 쏟아지는 패션왕 치와와 미미 → 옷은 할머니 핸드메이드·앞발은 손이라 뒷발만 신발 (인스티즈 이슈 12/3) — 캡처+BGM, 39초, 공개 | jjal-20261203-chihuahua.mp4 | https://www.youtube.com/watch?v=cIQeiqrXt7I |
 | 2026-12-03 17:44 | 경제가읽힌다 | 오늘의 경제 뉴스 1분 (12/3: 원/달러 2년 2개월 만 최저·청년미래적금 41만 명·S&P 성장률 3.7%) — ElevenLabs, 59초, 공개 | econ-20261203-daily.mp4 | https://www.youtube.com/watch?v=9H2N4DW8iJ0 |
 | 2026-12-03 19:36 | 짤방공방 | 애슐리 딸기축제 디저트 위 딸기만 실종 → 꼭지 없는 딸기만 골라감·"니 꼭지도 뜯어줄게" (인스티즈 이슈 12/3, 원글 블로그) — 캡처+BGM, 38초, 공개 | jjal-20261203-strawberry.mp4 | https://www.youtube.com/watch?v=uZXg5BnClDQ |
+| 2026-12-03 21:40 | 경제가읽힌다 | [속보] 비트코인 10%대 급락…빅테크 8곳 "기존 암호 안전하지 않다" 성명 (업비트 21:34 7,142만 원 -10.2%, 코인마켓캡 -11.9%) — ElevenLabs, 37초, 공개 | econ-20261203-btccrash.mp4 | https://www.youtube.com/watch?v=TgLt1BceV1Y |
