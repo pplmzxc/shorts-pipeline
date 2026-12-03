@@ -29,3 +29,4 @@
 | 2026-12-03 21:40 | 경제가읽힌다 | [속보] 비트코인 10%대 급락…빅테크 8곳 "기존 암호 안전하지 않다" 성명 (업비트 21:34 7,142만 원 -10.2%, 코인마켓캡 -11.9%) — ElevenLabs, 37초, 공개 | econ-20261203-btccrash.mp4 | https://www.youtube.com/watch?v=TgLt1BceV1Y |
 | 2026-12-03 21:39 | 짤방공방 | 쪼잔한 회사 대결 → 본문 "비닐봉지 돌려달라고 전화"에 댓글 전원 항복·"샷따내려" (인스티즈 이슈 12/3, 원글 12/1) — 캡처+BGM, 38.5초, 공개 | jjal-20261203-vinylbag.mp4 | https://www.youtube.com/watch?v=zNA9TrhLHK0 |
 | 2026-12-03 23:35 | 짤방공방 | 은행 달력 전쟁 → 배부 끝나자 지점 벽 달력 떼감·"30년 거래"인데 지점은 10년 (인스티즈 이슈 12/3, 원글 작년 12월) — 캡처+BGM, 37초, 공개 | jjal-20261203-bankcalendar.mp4 | https://www.youtube.com/watch?v=EijQzIcIQLw |
+| 2026-12-04 03:35 | 짤방공방 | 빵순이·떡순이·면순이 중 빵순이가 젤 지독함 → 밥 15,000원은 비싸고 빵 58,000원은 "얼마 안 나옴" (X 10/28, 인스티즈 이슈 12/4) — 캡처+BGM, 33.5초, 공개 | jjal-20261204-bbangsuni.mp4 | https://www.youtube.com/watch?v=GqWcJozRBKo |
