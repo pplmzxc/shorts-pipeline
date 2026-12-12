@@ -77,6 +77,10 @@ def render(spec, out, base_dir):
         cmd += ["-i", music, "-filter_complex",
                 f"[1:a]atrim=0:{total},asetpts=N/SR/TB,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.5)}:d=1.5,"
                 f"loudnorm=I=-16:TP=-1.5:LRA=11[a]", "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "160k", "-ar", "44100"]
+    else:
+        # 무음 트랙: 대표님이 유튜브 앱 '사운드 추가'로 인기곡을 붙일 수 있게 비워 둠
+        cmd += ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo", "-map", "0:v", "-map", "1:a",
+                "-c:a", "aac", "-b:a", "128k"]
     cmd += ["-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-t", f"{total}",
             "-movflags", "+faststart", out]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
