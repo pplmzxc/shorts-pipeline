@@ -3,7 +3,8 @@
 Usage: python3 render_capture.py spec.json out.mp4
 spec = {
   "title": ["흰 줄", "노란 큰 줄"],
-  "music": "bgm.mp3",            # path relative to spec dir, or absolute
+  "music": "bgm.mp3",            # path relative to spec dir, or absolute (생략하면 무음)
+  "music_start": 0,                # 곡 시작 위치(초)
   "source": "출처 한 줄",
   "scenes": [
     {"img": "0.img", "dur": 9, "blur": [[x1,y1,x2,y2], ...],      # boxes in original image px
@@ -71,11 +72,12 @@ def render(spec, out, base_dir):
     music = spec.get("music")
     if music and not os.path.isabs(music):
         music = os.path.join(base_dir, music)
+    ms = float(spec.get("music_start", 0))  # 곡의 몇 초부터 쓸지 (전주 건너뛰기)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
            "-r", str(FPS), "-i", "-"]
     if music:
         cmd += ["-i", music, "-filter_complex",
-                f"[1:a]atrim=0:{total},asetpts=N/SR/TB,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.5)}:d=1.5,"
+                f"[1:a]atrim={ms}:{ms + total},asetpts=N/SR/TB,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.5)}:d=1.5,"
                 f"loudnorm=I=-16:TP=-1.5:LRA=11[a]", "-map", "0:v", "-map", "[a]", "-c:a", "aac", "-b:a", "160k", "-ar", "44100"]
     else:
         # 무음 트랙: 대표님이 유튜브 앱 '사운드 추가'로 인기곡을 붙일 수 있게 비워 둠
