@@ -20,8 +20,8 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import F, rich, wrap, tw, W, H, FPS, JBLACK, JYEL, WHITE, jjal_logo, ease  # noqa: E402
 
-AREA_TOP, AREA_BOT = 600, 1400   # 아래 1450px~ 는 유튜브 채널명·구독·버튼이 덮는 영역이라 비워 둠
-CAP_TOP = 392                     # 자막 박스는 제목 바로 아래(가려지지 않는 영역)
+AREA_TOP, AREA_BOT = 430, 1480
+CAP_BOTTOM = 1712                 # 자막 박스 아래 끝 (원래 위치)
 CARD_W = W - 80
 
 
@@ -52,14 +52,14 @@ def chrome(spec):
 
 
 def caption(frame, text):
-    """자막 박스: 제목 바로 아래. 글자는 박스 안 정확히 위아래 가운데."""
+    """자막 박스: 화면 아래쪽(원래 위치). 글자는 박스 안 정확히 위아래 가운데."""
     d = ImageDraw.Draw(frame)
     cf = F(54, "Black")
     lines = wrap(d, text, cf, W - 180)[:2]
     lh = 72
     pad = 24
-    top = CAP_TOP
-    bottom = top + pad * 2 + lh * len(lines)
+    bottom = CAP_BOTTOM
+    top = bottom - pad * 2 - lh * len(lines)
     d.rounded_rectangle([60, top, W - 60, bottom], 26, fill=(0, 0, 0), outline=JYEL, width=4)
     # 실제 글자 모양(한글 기준)의 위·아래 끝으로 세로 가운데를 맞춤 (폰트 위쪽 여백 보정)
     gt, gb = d.textbbox((0, 0), "가나다", font=cf)[1::2]
