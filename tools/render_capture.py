@@ -20,7 +20,8 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import F, rich, wrap, tw, W, H, FPS, JBLACK, JYEL, WHITE, jjal_logo, ease  # noqa: E402
 
-AREA_TOP, AREA_BOT = 430, 1480
+AREA_TOP, AREA_BOT = 600, 1400   # 아래 1450px~ 는 유튜브 채널명·구독·버튼이 덮는 영역이라 비워 둠
+CAP_TOP = 392                     # 자막 박스는 제목 바로 아래(가려지지 않는 영역)
 CARD_W = W - 80
 
 
@@ -51,14 +52,18 @@ def chrome(spec):
 
 
 def caption(frame, text):
+    """자막 박스: 제목 바로 아래 고정 (유튜브 하단 UI·오른쪽 버튼에 안 가리게)."""
     d = ImageDraw.Draw(frame)
-    cf = F(58, "Black")
-    lines = wrap(d, text, cf, W - 160)
-    y = 1700 - 78 * len(lines)
-    d.rounded_rectangle([50, y - 26, W - 50, 1712], 26, fill=(0, 0, 0), outline=JYEL, width=4)
+    cf = F(54, "Black")
+    lines = wrap(d, text, cf, W - 180)[:2]
+    lh = 70
+    top = CAP_TOP
+    bottom = top + 22 + lh * len(lines) + 12
+    d.rounded_rectangle([60, top, W - 60, bottom], 26, fill=(0, 0, 0), outline=JYEL, width=4)
+    y = top + 18
     for ln in lines:
         rich(d, (W / 2, y), ln, cf, WHITE, JYEL, "m", stroke=2, sfill=(0, 0, 0))
-        y += 78
+        y += lh
 
 
 def render(spec, out, base_dir):
@@ -110,7 +115,14 @@ def render(spec, out, base_dir):
             hold = min(0.8, dur * 0.15)
             p = ease((local - hold) / max(0.1, dur - 2 * hold)) if img.height > view_h else 0
             off = int((img.height - view_h) * p) if img.height > view_h else 0
-            frame.paste(img.crop((0, off, img.width, off + view_h)), (50, top + 10))
+            piece = img.crop((0, off, img.width, off + min(view_h, img.height)))
+            if img.height <= view_h:  # 스크롤이 없는 장면은 천천히 줌인
+                z = 1 + 0.05 * ease(local / max(0.1, dur))
+                zw, zh = int(piece.width * z), int(piece.height * z)
+                big = piece.resize((zw, zh), Image.BILINEAR)
+                lx, ly = (zw - piece.width) // 2, (zh - piece.height) // 2
+                piece = big.crop((lx, ly, lx + piece.width, ly + piece.height))
+            frame.paste(piece, (50, top + 10))
             caps = sc.get("caps", [])
             if caps:
                 ci = min(len(caps) - 1, int(local / (dur / len(caps))))
