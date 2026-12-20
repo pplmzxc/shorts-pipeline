@@ -52,18 +52,20 @@ def chrome(spec):
 
 
 def caption(frame, text):
-    """자막 박스: 제목 바로 아래 고정 (유튜브 하단 UI·오른쪽 버튼에 안 가리게)."""
+    """자막 박스: 제목 바로 아래. 글자는 박스 안 정확히 위아래 가운데."""
     d = ImageDraw.Draw(frame)
     cf = F(54, "Black")
     lines = wrap(d, text, cf, W - 180)[:2]
-    lh = 70
+    lh = 72
+    pad = 24
     top = CAP_TOP
-    bottom = top + 22 + lh * len(lines) + 12
+    bottom = top + pad * 2 + lh * len(lines)
     d.rounded_rectangle([60, top, W - 60, bottom], 26, fill=(0, 0, 0), outline=JYEL, width=4)
-    y = top + 18
-    for ln in lines:
-        rich(d, (W / 2, y), ln, cf, WHITE, JYEL, "m", stroke=2, sfill=(0, 0, 0))
-        y += lh
+    # 실제 글자 모양(한글 기준)의 위·아래 끝으로 세로 가운데를 맞춤 (폰트 위쪽 여백 보정)
+    gt, gb = d.textbbox((0, 0), "가나다", font=cf)[1::2]
+    for i, ln in enumerate(lines):
+        mid = top + pad + lh * i + lh / 2
+        rich(d, (W / 2, mid - (gt + gb) / 2), ln, cf, WHITE, JYEL, "m", stroke=2, sfill=(0, 0, 0))
 
 
 def render(spec, out, base_dir):
