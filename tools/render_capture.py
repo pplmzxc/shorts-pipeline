@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import F, rich, wrap, tw, W, H, FPS, JBLACK, JYEL, WHITE, jjal_logo, ease  # noqa: E402
 
 AREA_TOP, AREA_BOT = 430, 1480
-CAP_BOTTOM = 1712                 # 자막 박스 아래 끝 (원래 위치)
+CAP_MID = 1616                    # 자막 박스 세로 중심 (캡처 아래 빈 공간 1520~1712의 가운데)
 CARD_W = W - 80
 
 
@@ -58,8 +58,9 @@ def caption(frame, text):
     lines = wrap(d, text, cf, W - 180)[:2]
     lh = 72
     pad = 24
-    bottom = CAP_BOTTOM
-    top = bottom - pad * 2 - lh * len(lines)
+    h = pad * 2 + lh * len(lines)
+    top = CAP_MID - h / 2
+    bottom = top + h
     d.rounded_rectangle([60, top, W - 60, bottom], 26, fill=(0, 0, 0), outline=JYEL, width=4)
     # 실제 글자 모양(한글 기준)의 위·아래 끝으로 세로 가운데를 맞춤 (폰트 위쪽 여백 보정)
     gt, gb = d.textbbox((0, 0), "가나다", font=cf)[1::2]
