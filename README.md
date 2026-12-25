@@ -59,6 +59,9 @@ bash /home/claude/shorts-pipeline/setup.sh
   - 예상 시가총액 1조원 이상 대어급이 있으면 그 주는 그 종목 하나만 다룹니다.
   - "사라·대박·따상 기대" 같은 추천·수익 전망 표현은 쓰지 않습니다. 좋은 점만 말하지 않고 위험도 같이 말합니다.
   - 상단 `"header": "이번 주 공모주"`, log.md에 `유형: 공모주` 기록.
+- **급락한 날, 거장의 한마디 / 유명 회사 폭락 이유 (평일·토요일 저녁, 2026-12-25 대표님 승인)**: 시장이나 누구나 아는 회사가 크게 움직인 날에만 하루 1편. 조용한 날은 만들지 않습니다.
+  - 격언은 원문 출처(주주서한, 저서, 인터뷰)를 확인한 것만 쓰고, 확인 안 되면 쓰지 않습니다. 이미 쓴 문구는 `quotes.md`에서 확인하고, 새로 쓴 것은 그 파일에 추가합니다.
+  - 격언을 매수·매도 신호처럼 말하지 않습니다. "AI 추천 종목"처럼 매수가·손절가를 알려 주는 영상은 만들지 않습니다.
 - 설명란: 날짜 + 요약, 항목별 수치와 출처(매체·기관, 시각), `※ 발표된 수치를 정리한 정보 제공용 영상이며, 투자 권유가 아닙니다.`, `🔊 내레이션: AI 합성 음성 (ElevenLabs)`, 해시태그 `#경제뉴스 #오늘의경제 #경제가읽힌다 #shorts` 등.
 - 낭독용 `say`는 숫자를 한글로 풀어 씁니다 (예: "오천삼백사십팔 점 팔육"). 화면용 `cap`에는 숫자를 그대로 씁니다.
 
@@ -78,6 +81,12 @@ bash /home/claude/shorts-pipeline/setup.sh
 `episodes/` 폴더의 예시를 참고하세요. 장면 타입:
 - econ: `intro`(items 3개), `card`(num, title, src, label, value, delta, dir up/down/none, sub, bullets, wallet), `outro`
 - jjal: `post`(post.board/meta/body, `!`로 시작하면 노란 강조 박스), `big`(text, sub), `dict`(entries)
+- **econ 화면 v2 (2026-12-25, `tools/econ_view.py`)**: 예시 `episodes/2026-12-28_econ_irp/spec.json`
+  - **첫 장면은 `intro` 대신 `hook`**: `{"type":"hook","kicker":"코스피 하루 만에","value":"-2.21%","dir":"down","sub":"외국인 1조 1,357억 순매도","items":["..","..",".."],"lines":[..]}`. 첫 문장은 날짜 인사가 아니라 가장 큰 뉴스 자체. `kicker`는 `\n`으로 줄을 나눌 수 있고, 금색 숫자는 `"color":"gold"`.
+  - 카드에 `chart`: 선 `{"points":[최근 5~8일 종가],"labels":["12/17","12/24"]}` (마지막 점은 그 영상의 기준일), 막대 `{"bars":[{"label","value","text"}],"hot":강조순번}`. 지수 종가는 `https://m.stock.naver.com/api/index/KOSPI/price?pageSize=8&page=1`. 확인한 수치만 그립니다. 차트가 있으면 근거(bullets)는 2개까지.
+  - 격언 화면 `quote`: quote, who, desc, src.
+  - 끝 장면 `outro`는 한 문장, 3초 안쪽.
+  - 렌더 전에 `python3 tools/preview.py spec.json /tmp/p.jpg` 로 화면을 먼저 확인합니다(목소리 비용 없음). `!!`가 나오면 내용을 줄입니다. 화면만 고쳐 다시 렌더할 때는 `REUSE_VOICE=1`.
 - 각 장면의 `lines`: `{"say": 낭독, "cap": 자막}`. 텍스트 안 `{단어}`는 강조색.
 - 음성(ElevenLabs ChiWoo C): `speed` 1.12~1.18 (최대 1.2), `gap` 0.18~0.22, `tries` 2. 60초가 넘으면 속도 대신 문장을 줄입니다. 크레딧은 월 한도가 있으니 불필요한 재렌더를 피합니다.
 - 낭독 문장(`say`)은 아나운서가 읽듯 자연스럽게 씁니다. "20만전자·130만닉스", "닷새", 기호·약어는 낭독에 넣지 말고 자막(`cap`)에만 씁니다. 숫자는 꼭 필요한 것만, 반올림해서 읽습니다 (예: "구천억 원 넘게").
