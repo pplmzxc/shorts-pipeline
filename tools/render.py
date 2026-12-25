@@ -157,13 +157,31 @@ def build_audio(spec, workdir):
     tries = spec.get("tries", 3)
     gap = spec.get("gap", 0.32)
     segs, sr = [], 44100
+    # 일레븐랩스: 대본 전체를 한 번에 읽힘. 받아쓰기로 확인해 틀린 문장이 있으면 다시 읽혀 더 나은 쪽을 쓴다
+    whole = None
+    import tts
+    if tts.el_key():
+        says = [ln["say"] for sc in spec["scenes"] for ln in sc["lines"]]
+        for k in range(max(1, min(3, tries))):
+            ws, sr = tts.el_passage(says, min(speed, 1.1), seed=7 + 14 * k)
+            ws = [clean(w, sr) for w in ws]
+            hs = [hear(w, sr) if spec.get("check", True) else "" for w in ws]
+            ss = [score(t, h) if h else 1.0 for t, h in zip(says, hs)]
+            if whole is None or min(ss) > min(whole[0]):
+                whole = (ss, ws, hs)
+            if min(ss) >= 0.85:
+                break
+    qi = -1
     timeline = []
     report = []
     t = 0.0
     for si, sc in enumerate(spec["scenes"]):
         for li, ln in enumerate(sc["lines"]):
             best = None
-            for k in range(tries):
+            qi += 1
+            if whole:
+                best = (whole[0][qi], whole[1][qi], whole[2][qi])
+            for k in range(0 if whole else tries):
                 w, sr = synth(ln["say"], voice, speed, steps)
                 w = clean(w, sr)
                 heard = hear(w, sr) if spec.get("check", True) else ""

@@ -7,7 +7,7 @@
 
 ## 1. 준비 (새 세션마다)
 
-ElevenLabs API 키는 비공개 저장소 `pplmzxc/shorts-secrets`의 `elevenlabs_key` 파일에 있습니다. `umask 077; cp /home/claude/shorts-secrets/elevenlabs_key /home/claude/.elevenlabs_key`로 복사해서 씁니다. **값을 출력하거나 이 공개 저장소·로그에 절대 남기지 않습니다.** 키 파일이 있으면 `tools/tts.py`가 자동으로 ElevenLabs(목소리 ChiWoo C, 모델 eleven_multilingual_v2)를 쓰고, 없으면 Supertonic으로 대체합니다.
+ElevenLabs API 키는 비공개 저장소 `pplmzxc/shorts-secrets`의 `elevenlabs_key` 파일에 있습니다. `umask 077; cp /home/claude/shorts-secrets/elevenlabs_key /home/claude/.elevenlabs_key`로 복사해서 씁니다. **값을 출력하거나 이 공개 저장소·로그에 절대 남기지 않습니다.** 키 파일이 있으면 `tools/tts.py`가 자동으로 ElevenLabs(목소리 Harry Kim - conversational, 모델 eleven_multilingual_v2)를 쓰고, 없으면 Supertonic으로 대체합니다.
 
 ```bash
 git clone --depth 1 https://github.com/pplmzxc/shorts-pipeline /home/claude/shorts-pipeline
@@ -83,7 +83,7 @@ bash /home/claude/shorts-pipeline/setup.sh
 - jjal: `post`(post.board/meta/body, `!`로 시작하면 노란 강조 박스), `big`(text, sub), `dict`(entries)
 - **경제가읽힌다는 배경음악 절대 금지, 목소리·화면은 기존 뉴스 형식 그대로 (대표님 지시, 2026-12-25)**: `intro`→`card`→`outro`. 목소리 처리(억양·크기)나 화면 형식을 바꾸려면 샘플을 먼저 보여 드리고 허락을 받습니다.
 - 각 장면의 `lines`: `{"say": 낭독, "cap": 자막}`. 텍스트 안 `{단어}`는 강조색.
-- 음성(ElevenLabs ChiWoo C): `speed` 1.12~1.18 (최대 1.2), `gap` 0.18~0.22, `tries` 2. 60초가 넘으면 속도 대신 문장을 줄입니다. 크레딧은 월 한도가 있으니 불필요한 재렌더를 피합니다.
+- 음성(ElevenLabs **Harry Kim - conversational**, 대표님 지정 2026-12-25): 대본 전체를 한 번에 읽혀 문장마다 말투가 달라지지 않게 합니다(`tools/tts.py`의 `el_passage`). spec에 `voice`는 쓰지 않습니다(옛 ChiWoo C 값이 남아 있어도 해리 킴으로 읽음). `speed`는 1.1, `gap` 0.2, `tries` 2. 60초가 넘으면 속도 대신 문장을 줄입니다. 크레딧은 월 한도가 있으니 불필요한 재렌더를 피합니다.
 - 낭독 문장(`say`)은 아나운서가 읽듯 자연스럽게 씁니다. "20만전자·130만닉스", "닷새", 기호·약어는 낭독에 넣지 말고 자막(`cap`)에만 씁니다. 숫자는 꼭 필요한 것만, 반올림해서 읽습니다 (예: "구천억 원 넘게").
 - 렌더할 때 Whisper가 각 문장을 다시 받아 적어 대본과 비교합니다 (최대 3번 재생성, 결과는 `*_work/asr_check.txt`). `!!` 줄은 직접 확인해서, 숫자 표기 차이가 아니라 실제 발음이 틀렸으면 단어를 바꿔 다시 렌더합니다 (예: "국고채"→"국채").
 - 렌더 후 길이 확인 (`ffprobe`), 프레임 몇 장 뽑아서 글자 넘침이 없는지 확인합니다.

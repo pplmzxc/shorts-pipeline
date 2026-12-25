@@ -1,7 +1,6 @@
 {
  "channel": "econ",
- "voice": "xRBTYoVpYsYZeuj3j8Tc",
- "speed": 1.16,
+ "speed": 1.1,
  "gap": 0.2,
  "steps": 16,
  "tries": 2,
