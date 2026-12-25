@@ -81,12 +81,7 @@ bash /home/claude/shorts-pipeline/setup.sh
 `episodes/` 폴더의 예시를 참고하세요. 장면 타입:
 - econ: `intro`(items 3개), `card`(num, title, src, label, value, delta, dir up/down/none, sub, bullets, wallet), `outro`
 - jjal: `post`(post.board/meta/body, `!`로 시작하면 노란 강조 박스), `big`(text, sub), `dict`(entries)
-- **econ 화면 v2 (2026-12-25, `tools/econ_view.py`)**: 예시 `episodes/2026-12-28_econ_irp/spec.json`
-  - **첫 장면은 `intro` 대신 `hook`**: `{"type":"hook","kicker":"코스피 하루 만에","value":"-2.21%","dir":"down","sub":"외국인 1조 1,357억 순매도","items":["..","..",".."],"lines":[..]}`. 첫 문장은 날짜 인사가 아니라 가장 큰 뉴스 자체. `kicker`는 `\n`으로 줄을 나눌 수 있고, 금색 숫자는 `"color":"gold"`.
-  - 카드에 `chart`: 선 `{"points":[최근 5~8일 종가],"labels":["12/17","12/24"]}` (마지막 점은 그 영상의 기준일), 막대 `{"bars":[{"label","value","text"}],"hot":강조순번}`. 지수 종가는 `https://m.stock.naver.com/api/index/KOSPI/price?pageSize=8&page=1`. 확인한 수치만 그립니다. 차트가 있으면 근거(bullets)는 2개까지.
-  - 격언 화면 `quote`: quote, who, desc, src.
-  - 끝 장면 `outro`는 한 문장, 3초 안쪽.
-  - 렌더 전에 `python3 tools/preview.py spec.json /tmp/p.jpg` 로 화면을 먼저 확인합니다(목소리 비용 없음). `!!`가 나오면 내용을 줄입니다. 화면만 고쳐 다시 렌더할 때는 `REUSE_VOICE=1`.
+- **경제가읽힌다는 배경음악 절대 금지, 목소리·화면은 기존 뉴스 형식 그대로 (대표님 지시, 2026-12-25)**: `intro`→`card`→`outro`. 목소리 처리(억양·크기)나 화면 형식을 바꾸려면 샘플을 먼저 보여 드리고 허락을 받습니다.
 - 각 장면의 `lines`: `{"say": 낭독, "cap": 자막}`. 텍스트 안 `{단어}`는 강조색.
 - 음성(ElevenLabs ChiWoo C): `speed` 1.12~1.18 (최대 1.2), `gap` 0.18~0.22, `tries` 2. 60초가 넘으면 속도 대신 문장을 줄입니다. 크레딧은 월 한도가 있으니 불필요한 재렌더를 피합니다.
 - 낭독 문장(`say`)은 아나운서가 읽듯 자연스럽게 씁니다. "20만전자·130만닉스", "닷새", 기호·약어는 낭독에 넣지 말고 자막(`cap`)에만 씁니다. 숫자는 꼭 필요한 것만, 반올림해서 읽습니다 (예: "구천억 원 넘게").

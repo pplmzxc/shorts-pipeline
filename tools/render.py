@@ -160,17 +160,11 @@ def build_audio(spec, workdir):
     timeline = []
     report = []
     t = 0.0
-    says = [ln["say"] for sc in spec["scenes"] for ln in sc["lines"]]
-    qi = -1
     for si, sc in enumerate(spec["scenes"]):
         for li, ln in enumerate(sc["lines"]):
             best = None
-            qi += 1
-            ctx = {}
-            if spec["channel"] == "econ":  # 앞뒤 문장을 함께 알려줘 억양이 이어지게
-                ctx = {"prev": " ".join(says[max(0, qi - 2):qi]) or None, "nxt": says[qi + 1] if qi + 1 < len(says) else None}
             for k in range(tries):
-                w, sr = synth(ln["say"], voice, speed, steps, **ctx)
+                w, sr = synth(ln["say"], voice, speed, steps)
                 w = clean(w, sr)
                 heard = hear(w, sr) if spec.get("check", True) else ""
                 sc_ = score(ln["say"], heard) if heard else 1.0
@@ -278,9 +272,9 @@ def econ_scene(spec, sc, li):
         vf = F(150 if len(val) <= 7 else 124 if len(val) <= 9 else 100, "Black")
         d.text((W / 2, 640), val, font=vf, fill=col, anchor="mm")
         if sc.get("delta"):
-            d.text((W / 2, 770), sc["delta"], font=F(60, "Black"), fill=col, anchor="mm")
+            d.text((W / 2, 756), sc["delta"], font=F(60, "Black"), fill=col, anchor="mm")
         if sc.get("sub"):
-            d.text((W / 2, 822), sc["sub"], font=F(36, "Medium"), fill=(200, 210, 235), anchor="mm")
+            d.text((W / 2, 826), sc["sub"], font=F(36, "Medium"), fill=(200, 210, 235), anchor="mm")
         y = 920
         bl = sc.get("bullets", [])
         for i, b in enumerate(bl[: max(0, shown - 1)] if sc.get("reveal", True) else bl):
@@ -429,59 +423,20 @@ def ease(x):
     return 1 - (1 - x) ** 3
 
 
-def mix_audio(spec, wav, total, workdir):
-    """목소리를 -15 LUFS 로 맞추고, spec["music"] 이 있으면 작게 깐다."""
-    out = os.path.join(workdir, "mix.wav")
-    voice = "loudnorm=I=-15:TP=-1.5:LRA=11,aresample=44100,aformat=channel_layouts=stereo"
-    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", wav]
-    if spec.get("music"):
-        ms = float(spec.get("music_start", 0))
-        cmd += ["-i", spec["music"], "-filter_complex",
-                f"[0:a]{voice},apad=whole_dur={total}[v];"
-                f"[1:a]atrim={ms}:{ms + total},asetpts=PTS-STARTPTS,loudnorm=I={spec.get('music_lufs', -34)}:TP=-9:LRA=11,"
-                f"aresample=44100,aformat=channel_layouts=stereo,afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1)}:d=1[m];"
-                "[v][m]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.89:level=false[a]", "-map", "[a]"]
-    else:
-        cmd += ["-af", f"{voice},apad=whole_dur={total}"]
-    subprocess.run(cmd + ["-t", f"{total:.3f}", out], check=True)
-    return out
-
-
-def render_econ(spec, out, workdir, wav, timeline, total):
-    from econ_view import frames
-    with open(os.path.join(workdir, "timeline.json"), "w") as f:
-        json.dump({"timeline": timeline, "total": total}, f)
-    snd = mix_audio(spec, wav, total, workdir)
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                           "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", snd,
-                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
-                           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out],
-                          stdin=subprocess.PIPE)
-    for fr in frames(spec, timeline, total):
-        ff.stdin.write(fr.tobytes())
-    ff.stdin.close()
-    if ff.wait():
-        raise RuntimeError("ffmpeg 인코딩 실패")
-    return out, total
-
-
 def render(spec, out):
     workdir = os.path.splitext(out)[0] + "_work"
     os.makedirs(workdir, exist_ok=True)
-    tj = os.path.join(workdir, "timeline.json")
-    if os.environ.get("REUSE_VOICE") and os.path.exists(tj):  # 화면·음악만 고칠 때 목소리를 다시 만들지 않음
-        j = json.load(open(tj))
-        wav, timeline, total = os.path.join(workdir, "voice.wav"), [tuple(x) for x in j["timeline"]], j["total"]
-    else:
-        wav, timeline, total = build_audio(spec, workdir)
-        total += 0.4
+    wav, timeline, total = build_audio(spec, workdir)
+    total += 0.4
     ch = spec["channel"]
-    if ch == "econ":
-        return render_econ(spec, out, workdir, wav, timeline, total)
     cache = {}
     scene_start = {}
     for si, li, a, b in timeline:
         scene_start.setdefault(si, a)
+    if ch == "econ":
+        bg = econ_bg()
+        strip = econ_ticker(spec)
+    raw = os.path.join(workdir, "video.mp4")
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
                            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
                            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
