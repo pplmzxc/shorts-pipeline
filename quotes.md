@@ -52,3 +52,4 @@
 - 2026-11-22 | 개미 순매수 1위는 코스닥 2배 레버리지 7,735억… 폴 튜더 존스 "손실 난 포지션에 절대 물타기 하지 마라" #shorts
 - 2026-11-23 | 엔비디아 회계 조사 보도에 하루 -14.01%… 버핏 "이해할 수 없는 주석은 믿기 어려운 경영진의 신호" #shorts
 - 2026-11-24 | 조정장 다음 거래일 S&P500 +4.73%, 1년 7개월 만의 최대 상승… J.P. 모건의 말로 알려진 "시장은 변동할 겁니다" #shorts
+- 2026-12-29 | 워런 버핏 | "경기는 경기장에 집중하는 선수가 이긴다, 점수판만 쳐다보는 선수가 아니라" (Games are won by players who focus on the playing field – not by those whose eyes are glued to the scoreboard) | 버크셔 해서웨이 2013년 주주서한 https://www.berkshirehathaway.com/letters/2013ltr.pdf
